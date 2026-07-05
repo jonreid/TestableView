@@ -22,8 +22,6 @@ jobs:
     - uses: actions/checkout@v7
     - name: List available Xcode versions
       run: ls /Applications | grep Xcode
-    - name: Set up Xcode version
-      run: sudo xcode-select -s /Applications/Xcode_16.2.app/Contents/Developer
     - name: Show current version of Xcode
       run: xcodebuild -version
     - name: Run tests
