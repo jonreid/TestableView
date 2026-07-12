@@ -4,6 +4,16 @@ import ViewInspector
 
 final class GreetingViewTests: XCTestCase {
     @MainActor
+    func test_greets_with_default_username() throws {
+        let sut = GreetingView()
+
+        let greeting = try sut.inspect().find(viewWithAccessibilityIdentifier: "greeting").text().string()
+
+        XCTAssertEqual(greeting, "Hello, Guest!")
+    }
+
+    // begin-snippet: environment
+    @MainActor
     func test_greets_with_injected_username() throws {
         var sut = GreetingView()
 
@@ -13,4 +23,5 @@ final class GreetingViewTests: XCTestCase {
             XCTAssertEqual(greeting, "Hello, Alice!")
         }
     }
+    // end-snippet: environment
 }

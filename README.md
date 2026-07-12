@@ -95,6 +95,13 @@ func test_incrementOnce_withTestableView() throws {
 That's much simpler, hiding the boilerplate that isn't part of the test-specific intent.
 Now we have an expressive SwiftUI unit test!
 
+## Testing with Environment
+
+The previous example was one of `@State`. What about `@Environment`? For that, there's another helper `inspectView(_:environment:value:)`:
+
+<!-- snippet: environment -->
+<!-- endSnippet -->
+
 ### Acknowledgements
 
 - Alexey Naumov for creating [ViewInspector](https://github.com/nalexn/ViewInspector)
