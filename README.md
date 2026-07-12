@@ -12,6 +12,7 @@ TestableView improves SwiftUI unit testing by cutting through the clutter of boi
     * [Production code](#production-code)
     * [Test code](#test-code)
   * [Use it in your test](#use-it-in-your-test)
+  * [Testing with Environment](#testing-with-environment)
     * [Acknowledgements](#acknowledgements)
   * [About the Author](#about-the-author)<!-- endToc -->
 
@@ -100,6 +101,20 @@ Now we have an expressive SwiftUI unit test!
 The previous example was one of `@State`. What about `@Environment`? For that, there's another helper `inspectView(_:environment:value:)`:
 
 <!-- snippet: environment -->
+<a id='snippet-environment'></a>
+```swift
+@MainActor
+func test_greets_with_injected_username() throws {
+    var sut = GreetingView()
+
+    inspectView(&sut, environment: \.username, value: "Alice") { view in
+        let greeting = try view.find(viewWithAccessibilityIdentifier: "greeting").text().string()
+
+        XCTAssertEqual(greeting, "Hello, Alice!")
+    }
+}
+```
+<sup><a href='/SampleApp/CounterTests/GreetingViewTests.swift#L15-L26' title='Snippet source file'>snippet source</a> | <a href='#snippet-environment' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ### Acknowledgements
