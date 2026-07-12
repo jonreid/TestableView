@@ -31,26 +31,13 @@ final class ContentViewTests: XCTestCase {
     @MainActor
     func test_incrementOnce_withTestableView() throws {
         var sut = ContentView()
+
         inspectChangingView(&sut) { view in
             try view.find(viewWithAccessibilityIdentifier: "increment").button().tap()
+
             let count = try view.find(viewWithAccessibilityIdentifier: "count").text().string()
             XCTAssertEqual(count, "1")
         }
-    }
-    // end-snippet
-
-    // begin-snippet: scannable
-    @MainActor
-    func test_incrementOnce_scannable() throws {
-        var sut = ContentView()
-        var count: String?
-
-        inspectChangingView(&sut) { view in
-            try view.find(viewWithAccessibilityIdentifier: "increment").button().tap()
-            count = try view.find(viewWithAccessibilityIdentifier: "count").text().string()
-        }
-
-        XCTAssertEqual(count, "1")
     }
     // end-snippet
 }

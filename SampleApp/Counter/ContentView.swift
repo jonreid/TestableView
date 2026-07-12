@@ -12,6 +12,7 @@ struct ContentView: TestableView {
             }
             .accessibilityIdentifier("increment")
             .padding()
+            GreetingView()
         }
         // begin-snippet: trigger
         .onAppear { self.viewInspectorHook?(self) }
