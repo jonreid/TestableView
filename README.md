@@ -12,7 +12,6 @@ TestableView improves SwiftUI unit testing by cutting through the clutter of boi
     * [Production code](#production-code)
     * [Test code](#test-code)
   * [Use it in your test](#use-it-in-your-test)
-    * [Improvements for safety and scannability](#improvements-for-safety-and-scannability)
     * [Acknowledgements](#acknowledgements)
   * [About the Author](#about-the-author)<!-- endToc -->
 
@@ -63,7 +62,7 @@ The new XCTestCase method relies on a TestableView type to define the hook for V
 ```swift
 .onAppear { self.viewInspectorHook?(self) }
 ```
-<sup><a href='/SampleApp/Counter/ContentView.swift#L16-L18' title='Snippet source file'>snippet source</a> | <a href='#snippet-trigger' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/SampleApp/Counter/ContentView.swift#L17-L19' title='Snippet source file'>snippet source</a> | <a href='#snippet-trigger' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 ### Test code
@@ -81,14 +80,16 @@ Now our test can call `inspectChangingView(_:action:)` like this:
 @MainActor
 func test_incrementOnce_withTestableView() throws {
     var sut = ContentView()
+
     inspectChangingView(&sut) { view in
         try view.find(viewWithAccessibilityIdentifier: "increment").button().tap()
+
         let count = try view.find(viewWithAccessibilityIdentifier: "count").text().string()
         XCTAssertEqual(count, "1")
     }
 }
 ```
-<sup><a href='/SampleApp/CounterTests/ContentViewTests.swift#L30-L40' title='Snippet source file'>snippet source</a> | <a href='#snippet-with_testable_view' title='Start of snippet'>anchor</a></sup>
+<sup><a href='/SampleApp/CounterTests/ContentViewTests.swift#L30-L42' title='Snippet source file'>snippet source</a> | <a href='#snippet-with_testable_view' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
 That's much simpler, hiding the boilerplate that isn't part of the test-specific intent.
