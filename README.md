@@ -117,7 +117,7 @@ func test_greets_with_injected_username() throws {
 <sup><a href='/SampleApp/CounterTests/GreetingViewTests.swift#L15-L26' title='Snippet source file'>snippet source</a> | <a href='#snippet-environment' title='Start of snippet'>anchor</a></sup>
 <!-- endSnippet -->
 
-### Acknowledgements
+## Acknowledgements
 
 - Alexey Naumov for creating [ViewInspector](https://github.com/nalexn/ViewInspector)
 - “The regulars” on [my Twitch stream](https://www.twitch.tv/qcoding) for refactoring with me
