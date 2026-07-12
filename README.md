@@ -13,7 +13,7 @@ TestableView improves SwiftUI unit testing by cutting through the clutter of boi
     * [Test code](#test-code)
   * [Use it in your test](#use-it-in-your-test)
   * [Testing with Environment](#testing-with-environment)
-    * [Acknowledgements](#acknowledgements)
+  * [Acknowledgements](#acknowledgements)
   * [About the Author](#about-the-author)<!-- endToc -->
 
 ## Boilerplate example
