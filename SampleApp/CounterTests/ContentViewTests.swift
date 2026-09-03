@@ -23,7 +23,7 @@ final class ContentViewTests: XCTestCase {
         }
         ViewHosting.host(view: sut)
         defer { ViewHosting.expel() }
-        wait(for: [expectation], timeout: 0.4)
+        wait(for: [expectation], timeout: 0.1)
     }
     // end-snippet
 
