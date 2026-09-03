@@ -38,7 +38,7 @@ func test_incrementOnce_withBoilerplate() throws {
     }
     ViewHosting.host(view: sut)
     defer { ViewHosting.expel() }
-    wait(for: [expectation], timeout: 0.4)
+    wait(for: [expectation], timeout: 0.1)
 }
 ```
 <sup><a href='/SampleApp/CounterTests/ContentViewTests.swift#L15-L28' title='Snippet source file'>snippet source</a> | <a href='#snippet-with_boilerplate' title='Start of snippet'>anchor</a></sup>
