@@ -7,8 +7,8 @@ import SwiftUI
 import ViewInspector
 import XCTest
 
+@MainActor
 extension XCTestCase {
-    @MainActor
     func inspectChangingView<V: TestableView>(
         _ sut: inout V,
         actionCapturingResult: @escaping ((InspectableView<ViewType.View<V>>) throws -> Void),
@@ -24,7 +24,6 @@ extension XCTestCase {
         )
     }
 
-    @MainActor
     func inspectView<V: TestableView, EnvironmentValue>(
         _ sut: inout V,
         environment keyPath: WritableKeyPath<EnvironmentValues, EnvironmentValue>,
@@ -42,7 +41,6 @@ extension XCTestCase {
         )
     }
 
-    @MainActor
     private func render<V: TestableView>(
         _ sut: inout V,
         host: (V) -> some View,
